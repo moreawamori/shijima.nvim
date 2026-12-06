@@ -1,0 +1,267 @@
+-- Shijima (静寂) — 目に優しい森・和紙系オリジナル Neovim カラースキーム
+local palette_mod = require('shijima.palette')
+
+local M = {}
+
+M.config = {
+  style = 'moss', -- 'deep' | 'moss' | 'mist' | 'day'
+  italic_comments = false,
+  transparent = false,
+}
+
+M.current_style = 'moss'
+
+function M.setup(opts)
+  M.config = vim.tbl_deep_extend('force', M.config, opts or {})
+end
+
+function M.get_palette(style)
+  local name = style or M.current_style or M.config.style or 'moss'
+  return palette_mod.palettes[name] or palette_mod.palettes.moss
+end
+
+function M.load(style)
+  local target = style or M.config.style or 'moss'
+  if not palette_mod.palettes[target] then
+    target = 'moss'
+  end
+  M.current_style = target
+  local c = palette_mod.palettes[target]
+
+  if vim.g.colors_name then
+    vim.cmd('hi clear')
+  end
+  if vim.fn.exists('syntax_on') == 1 then
+    vim.cmd('syntax reset')
+  end
+
+  vim.o.termguicolors = true
+  vim.o.background = c.is_light and 'light' or 'dark'
+  vim.g.colors_name = 'shijima-' .. target
+
+  local bg = M.config.transparent and 'NONE' or c.bg
+  local hl = function(group, opts)
+    vim.api.nvim_set_hl(0, group, opts)
+  end
+
+  -- Editor UI
+  hl('Normal',         { fg = c.fg, bg = bg })
+  hl('NormalNC',       { fg = c.fg, bg = bg })
+  hl('NormalFloat',    { fg = c.fg, bg = c.bg_dim })
+  hl('FloatBorder',    { fg = c.border, bg = c.bg_dim })
+  hl('FloatTitle',     { fg = c.amber, bg = c.bg_dim, bold = true })
+  hl('CursorLine',     { bg = c.bg_hl })
+  hl('CursorColumn',   { bg = c.bg_hl })
+  hl('ColorColumn',    { bg = c.bg_hl })
+  hl('CursorLineNr',   { fg = c.amber, bold = true })
+  hl('LineNr',         { fg = c.line_nr })
+  hl('SignColumn',     { fg = c.fg_dim, bg = bg })
+  hl('FoldColumn',     { fg = c.line_nr, bg = bg })
+  hl('Folded',         { fg = c.fg_dim, bg = c.bg_hl })
+  hl('Visual',         { bg = c.bg_sel })
+  hl('VisualNOS',      { bg = c.bg_sel })
+  hl('Search',         { fg = c.bg, bg = c.amber })
+  hl('IncSearch',      { fg = c.bg, bg = c.coral, bold = true })
+  hl('CurSearch',      { fg = c.bg, bg = c.coral, bold = true })
+  hl('Substitute',     { fg = c.bg, bg = c.moss })
+  hl('MatchParen',     { fg = c.amber, bg = c.bg_sel, bold = true })
+  hl('StatusLine',     { fg = c.fg, bg = c.bg_hl })
+  hl('StatusLineNC',   { fg = c.fg_dim, bg = c.bg_dim })
+  hl('TabLine',        { fg = c.fg_dim, bg = c.bg_dim })
+  hl('TabLineFill',    { bg = c.bg_dim })
+  hl('TabLineSel',     { fg = c.bg, bg = c.moss, bold = true })
+  hl('WinSeparator',   { fg = c.border })
+  hl('VertSplit',      { fg = c.border })
+  hl('Pmenu',          { fg = c.fg, bg = c.bg_hl })
+  hl('PmenuSel',       { fg = c.bg, bg = c.moss, bold = true })
+  hl('PmenuSbar',      { bg = c.bg_dim })
+  hl('PmenuThumb',     { bg = c.border })
+  hl('PmenuMatch',     { fg = c.amber, bold = true })
+  hl('PmenuMatchSel',  { fg = c.bg, bg = c.moss, bold = true })
+  hl('NonText',        { fg = c.line_nr })
+  hl('Whitespace',     { fg = c.line_nr })
+  hl('EndOfBuffer',    { fg = c.line_nr })
+  hl('Directory',      { fg = c.teal, bold = true })
+  hl('Title',          { fg = c.amber, bold = true })
+  hl('Question',       { fg = c.moss })
+  hl('MoreMsg',        { fg = c.moss })
+  hl('WarningMsg',     { fg = c.amber, bold = true })
+  hl('ErrorMsg',       { fg = c.coral, bold = true })
+
+  -- Classic Syntax
+  hl('Comment',        { fg = c.comment, italic = M.config.italic_comments })
+  hl('Constant',       { fg = c.lavender })
+  hl('String',         { fg = c.moss })
+  hl('Character',      { fg = c.moss })
+  hl('Number',         { fg = c.sand })
+  hl('Float',          { fg = c.sand })
+  hl('Boolean',        { fg = c.sand })
+  hl('Identifier',     { fg = c.fg })
+  hl('Function',       { fg = c.amber })
+  hl('Statement',      { fg = c.coral })
+  hl('Conditional',    { fg = c.coral })
+  hl('Repeat',         { fg = c.coral })
+  hl('Label',          { fg = c.coral })
+  hl('Operator',       { fg = c.sand })
+  hl('Keyword',        { fg = c.coral })
+  hl('Exception',      { fg = c.coral })
+  hl('PreProc',        { fg = c.lavender })
+  hl('Include',        { fg = c.coral })
+  hl('Define',         { fg = c.lavender })
+  hl('Macro',          { fg = c.lavender })
+  hl('Type',           { fg = c.teal })
+  hl('StorageClass',   { fg = c.coral })
+  hl('Structure',      { fg = c.teal })
+  hl('Typedef',        { fg = c.teal })
+  hl('Special',        { fg = c.teal })
+  hl('SpecialChar',    { fg = c.sand })
+  hl('Delimiter',      { fg = c.fg_dim })
+  hl('Underlined',     { fg = c.teal, underline = true })
+  hl('Error',          { fg = c.coral })
+  hl('Todo',           { fg = c.bg, bg = c.amber, bold = true })
+
+  -- Treesitter (Neovim 0.12)
+  hl('@comment',                { link = 'Comment' })
+  hl('@string',                 { link = 'String' })
+  hl('@string.escape',          { fg = c.sand })
+  hl('@string.regexp',          { fg = c.teal })
+  hl('@number',                 { link = 'Number' })
+  hl('@boolean',                { link = 'Boolean' })
+  hl('@constant',               { fg = c.lavender })
+  hl('@constant.builtin',       { fg = c.lavender })
+  hl('@keyword',                { link = 'Keyword' })
+  hl('@keyword.function',       { fg = c.coral })
+  hl('@keyword.return',         { fg = c.coral })
+  hl('@keyword.import',         { fg = c.coral })
+  hl('@function',               { link = 'Function' })
+  hl('@function.call',          { fg = c.amber })
+  hl('@function.builtin',       { fg = c.amber })
+  hl('@function.method',        { fg = c.amber })
+  hl('@function.method.call',   { fg = c.amber })
+  hl('@constructor',            { fg = c.teal })
+  hl('@type',                   { link = 'Type' })
+  hl('@type.builtin',           { fg = c.teal })
+  hl('@variable',               { fg = c.fg })
+  hl('@variable.builtin',       { fg = c.lavender })
+  hl('@variable.parameter',     { fg = c.fg })
+  hl('@variable.member',        { fg = c.sage })
+  hl('@property',               { fg = c.sage })
+  hl('@operator',               { fg = c.sand })
+  hl('@punctuation.bracket',    { fg = c.fg_dim })
+  hl('@punctuation.delimiter',  { fg = c.fg_dim })
+  hl('@tag',                    { fg = c.coral })
+  hl('@tag.attribute',          { fg = c.amber })
+  hl('@markup.heading.1',       { fg = c.amber, bold = true })
+  hl('@markup.heading.2',       { fg = c.moss, bold = true })
+  hl('@markup.heading.3',       { fg = c.teal, bold = true })
+  hl('@markup.heading.4',       { fg = c.coral, bold = true })
+  hl('@markup.raw',             { fg = c.moss })
+  hl('@markup.link',            { fg = c.teal, underline = true })
+  hl('@markup.list',            { fg = c.sand })
+  hl('@diff.plus',              { fg = c.moss })
+  hl('@diff.minus',             { fg = c.coral })
+  hl('@diff.delta',             { fg = c.amber })
+
+  -- LSP & Diagnostics
+  hl('DiagnosticError',            { fg = c.coral })
+  hl('DiagnosticWarn',             { fg = c.amber })
+  hl('DiagnosticInfo',             { fg = c.teal })
+  hl('DiagnosticHint',             { fg = c.moss })
+  hl('DiagnosticVirtualTextError', { fg = c.coral, bg = c.diff_del })
+  hl('DiagnosticVirtualTextWarn',  { fg = c.amber, bg = c.diff_chg })
+  hl('DiagnosticVirtualTextInfo',  { fg = c.teal,  bg = c.bg_hl })
+  hl('DiagnosticVirtualTextHint',  { fg = c.moss,  bg = c.diff_add })
+  hl('DiagnosticUnderlineError',   { undercurl = true, sp = c.coral })
+  hl('DiagnosticUnderlineWarn',    { undercurl = true, sp = c.amber })
+  hl('DiagnosticUnderlineInfo',    { undercurl = true, sp = c.teal })
+  hl('DiagnosticUnderlineHint',    { undercurl = true, sp = c.moss })
+  hl('LspReferenceText',           { bg = c.bg_sel })
+  hl('LspReferenceRead',           { bg = c.bg_sel })
+  hl('LspReferenceWrite',          { bg = c.bg_sel, underline = true })
+
+  -- Diff & GitSigns & Diffview
+  hl('DiffAdd',           { bg = c.diff_add })
+  hl('DiffChange',        { bg = c.diff_chg })
+  hl('DiffDelete',        { bg = c.diff_del, fg = c.coral })
+  hl('DiffText',          { bg = c.diff_txt })
+  hl('GitSignsAdd',       { fg = c.moss })
+  hl('GitSignsChange',    { fg = c.amber })
+  hl('GitSignsDelete',    { fg = c.coral })
+  hl('DiffviewFilePanelTitle', { fg = c.amber, bold = true })
+  hl('DiffviewFilePanelCounter', { fg = c.moss })
+
+  -- which-key.nvim
+  hl('WhichKey',          { fg = c.amber, bold = true })
+  hl('WhichKeyGroup',     { fg = c.moss })
+  hl('WhichKeyDesc',      { fg = c.fg })
+  hl('WhichKeySeparator', { fg = c.comment })
+  hl('WhichKeyNormal',    { bg = c.bg_dim })
+  hl('WhichKeyBorder',    { fg = c.border, bg = c.bg_dim })
+
+  -- snacks.nvim
+  hl('SnacksPicker',       { fg = c.fg, bg = c.bg_dim })
+  hl('SnacksPickerBorder', { fg = c.border, bg = c.bg_dim })
+  hl('SnacksPickerTitle',  { fg = c.bg, bg = c.moss, bold = true })
+  hl('SnacksPickerMatch',  { fg = c.amber, bold = true })
+
+  -- indent-blankline.nvim
+  hl('IblIndent',          { fg = c.bg_hl })
+  hl('IblScope',           { fg = c.border })
+
+  -- render-markdown.nvim
+  hl('RenderMarkdownH1Bg',   { bg = c.diff_chg, fg = c.amber, bold = true })
+  hl('RenderMarkdownH2Bg',   { bg = c.diff_add, fg = c.moss, bold = true })
+  hl('RenderMarkdownH3Bg',   { bg = c.bg_hl,    fg = c.teal, bold = true })
+  hl('RenderMarkdownCode',   { bg = c.bg_dim })
+  hl('RenderMarkdownBullet', { fg = c.sand })
+
+  -- nvim-notify
+  hl('NotifyERRORBorder', { fg = c.coral })
+  hl('NotifyWARNBorder',  { fg = c.amber })
+  hl('NotifyINFOBorder',  { fg = c.teal })
+  hl('NotifyDEBUGBorder', { fg = c.comment })
+  hl('NotifyERRORTitle',  { fg = c.coral })
+  hl('NotifyWARNTitle',   { fg = c.amber })
+  hl('NotifyINFOTitle',   { fg = c.teal })
+
+  -- Terminal 16 colors
+  vim.g.terminal_color_0  = c.bg_dim
+  vim.g.terminal_color_1  = c.coral
+  vim.g.terminal_color_2  = c.moss
+  vim.g.terminal_color_3  = c.amber
+  vim.g.terminal_color_4  = c.teal
+  vim.g.terminal_color_5  = c.lavender
+  vim.g.terminal_color_6  = c.sage
+  vim.g.terminal_color_7  = c.fg
+  vim.g.terminal_color_8  = c.comment
+  vim.g.terminal_color_9  = c.coral
+  vim.g.terminal_color_10 = c.moss
+  vim.g.terminal_color_11 = c.amber
+  vim.g.terminal_color_12 = c.teal
+  vim.g.terminal_color_13 = c.lavender
+  vim.g.terminal_color_14 = c.sage
+  vim.g.terminal_color_15 = c.fg
+
+  -- lualine が読込済みなら新バリアントの配色へ自動同期する
+  if package.loaded['lualine'] then
+    package.loaded['lualine.themes.shijima'] = nil
+    pcall(function()
+      require('lualine').setup({ options = { theme = 'shijima' } })
+    end)
+  end
+end
+
+-- :Shijima [deep|moss|mist|day] で手軽に切り替えられるコマンドを登録する
+if vim.fn.exists(':Shijima') == 0 then
+  vim.api.nvim_create_user_command('Shijima', function(opts)
+    M.load(opts.args ~= '' and opts.args or nil)
+  end, {
+    nargs = '?',
+    complete = function()
+      return { 'deep', 'moss', 'mist', 'day' }
+    end,
+    desc = 'Shijima カラースキームのバリアントを切り替える',
+  })
+end
+
+return M

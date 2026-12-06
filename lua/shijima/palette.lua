@@ -1,0 +1,99 @@
+-- Shijima (静寂) — 4 バリアントのカラーパレット定義 (deep / moss / mist / day)
+local M = {}
+
+M.palettes = {
+  deep = {
+    is_light   = false,
+    bg         = '#161B19', -- 深夜向け・最も深い苔墨
+    bg_dim     = '#111514',
+    bg_hl      = '#202724',
+    bg_sel     = '#2B3833',
+    border     = '#394741',
+    fg         = '#D4D0C2', -- 温かみのある生成り
+    fg_dim     = '#828D86',
+    line_nr    = '#4B5851',
+    comment    = '#65726A',
+    moss       = '#92B488', -- 文字列・追加
+    teal       = '#78ACA1', -- 型・定数
+    amber      = '#D4B170', -- 関数・警告
+    coral      = '#CC7F77', -- キーワード・エラー
+    sage       = '#A2BC99', -- フィールド・プロパティ
+    sand       = '#C2A37D', -- 数値・演算子
+    lavender   = '#A49DBF', -- マクロ・特殊
+    diff_add   = '#213127',
+    diff_chg   = '#292F23',
+    diff_del   = '#342222',
+    diff_txt   = '#35433A',
+  },
+  moss = {
+    is_light   = false,
+    bg         = '#1E2422', -- 標準ダーク・深い苔スレート
+    bg_dim     = '#181D1B',
+    bg_hl      = '#28312E',
+    bg_sel     = '#33423C',
+    border     = '#43524C',
+    fg         = '#D8D4C5',
+    fg_dim     = '#8A948D',
+    line_nr    = '#526059',
+    comment    = '#6D7A72',
+    moss       = '#98B98E',
+    teal       = '#7EB3A8',
+    amber      = '#D9B675',
+    coral      = '#D1837B',
+    sage       = '#A7C09E',
+    sand       = '#C7A882',
+    lavender   = '#A9A2C4',
+    diff_add   = '#27382D',
+    diff_chg   = '#2E3427',
+    diff_del   = '#3A2727',
+    diff_txt   = '#3B4A41',
+  },
+  mist = {
+    is_light   = false,
+    bg         = '#262E2B', -- ソフトダーク・霧がかった森グレー
+    bg_dim     = '#202724',
+    bg_hl      = '#303B37',
+    bg_sel     = '#3C4D46',
+    border     = '#4D5F58',
+    fg         = '#DDD9CB',
+    fg_dim     = '#939E97',
+    line_nr    = '#5D6C65',
+    comment    = '#77857C',
+    moss       = '#A0C196',
+    teal       = '#86BBB0',
+    amber      = '#DFBE7E',
+    coral      = '#D78A82',
+    sage       = '#B0C8A7',
+    sand       = '#CEB08A',
+    lavender   = '#B1AACC',
+    diff_add   = '#2E4035',
+    diff_chg   = '#363C2F',
+    diff_del   = '#432E2E',
+    diff_txt   = '#44554B',
+  },
+  day = {
+    is_light   = true,
+    bg         = '#FAF5E8', -- 温かい日向クリーム和紙 (純白の眩しさを排除)
+    bg_dim     = '#F0E9D6',
+    bg_hl      = '#EBE2CC',
+    bg_sel     = '#DCE6C8',
+    border     = '#CFC5AC',
+    fg         = '#302C26', -- 落ち着いた墨ブラウンテキスト
+    fg_dim     = '#6E6659',
+    line_nr    = '#A89E8B',
+    comment    = '#8A806E',
+    moss       = '#3B8242', -- リーフグリーン
+    teal       = '#1B7A8C', -- ディープシアン
+    amber      = '#B57614', -- マスタードゴールド
+    coral      = '#C84B31', -- テラコッタ朱
+    sage       = '#4A7C59', -- 若葉グリーン
+    sand       = '#A35C22', -- シナモンブラウン
+    lavender   = '#7B52AB', -- すみれ紫
+    diff_add   = '#DFEDD6',
+    diff_chg   = '#F5E7C4',
+    diff_del   = '#F7D7CE',
+    diff_txt   = '#C8E0BC',
+  },
+}
+
+return M

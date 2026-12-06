@@ -1,0 +1,1 @@
+require('shijima').load('moss')
