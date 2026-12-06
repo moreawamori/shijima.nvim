@@ -1,4 +1,4 @@
--- Shijima (静寂) — 目に優しい森・和紙系オリジナル Neovim カラースキーム
+-- Shijima (静寂) — 色数を絞った目に優しい森・和紙系オリジナル Neovim カラースキーム
 local palette_mod = require('shijima.palette')
 
 local M = {}
@@ -88,11 +88,15 @@ function M.load(style)
   hl('WarningMsg',     { fg = c.amber, bold = true })
   hl('ErrorMsg',       { fg = c.coral, bold = true })
 
-  -- Classic Syntax
+  -- =========================================================================
+  -- 静寂 (Shijima) 構文カラー設計:
+  -- 色数を「コメント / 文字列 / キーワード / 定義・型」の 4 役割に絞り、
+  -- 変数・フィールド・関数呼び出し・演算子・記号は静かな基本文字色に統一する
+  -- =========================================================================
   hl('Comment',        { fg = c.comment, italic = M.config.italic_comments })
-  hl('Constant',       { fg = c.lavender })
   hl('String',         { fg = c.moss })
   hl('Character',      { fg = c.moss })
+  hl('Constant',       { fg = c.fg })
   hl('Number',         { fg = c.sand })
   hl('Float',          { fg = c.sand })
   hl('Boolean',        { fg = c.sand })
@@ -102,65 +106,99 @@ function M.load(style)
   hl('Conditional',    { fg = c.coral })
   hl('Repeat',         { fg = c.coral })
   hl('Label',          { fg = c.coral })
-  hl('Operator',       { fg = c.sand })
+  hl('Operator',       { fg = c.fg_dim })
   hl('Keyword',        { fg = c.coral })
   hl('Exception',      { fg = c.coral })
-  hl('PreProc',        { fg = c.lavender })
+  hl('PreProc',        { fg = c.coral })
   hl('Include',        { fg = c.coral })
-  hl('Define',         { fg = c.lavender })
-  hl('Macro',          { fg = c.lavender })
+  hl('Define',         { fg = c.coral })
+  hl('Macro',          { fg = c.fg })
   hl('Type',           { fg = c.teal })
   hl('StorageClass',   { fg = c.coral })
-  hl('Structure',      { fg = c.teal })
-  hl('Typedef',        { fg = c.teal })
-  hl('Special',        { fg = c.teal })
-  hl('SpecialChar',    { fg = c.sand })
+  hl('Structure',      { fg = c.coral })
+  hl('Typedef',        { fg = c.coral })
+  hl('Special',        { fg = c.fg_dim })
+  hl('SpecialChar',    { fg = c.moss })
   hl('Delimiter',      { fg = c.fg_dim })
   hl('Underlined',     { fg = c.teal, underline = true })
   hl('Error',          { fg = c.coral })
   hl('Todo',           { fg = c.bg, bg = c.amber, bold = true })
 
-  -- Treesitter (Neovim 0.12)
+  -- Treesitter (Neovim 0.12) — 過剰な色分けを抑えてコードの骨格だけ静かに際立たせる
   hl('@comment',                { link = 'Comment' })
   hl('@string',                 { link = 'String' })
-  hl('@string.escape',          { fg = c.sand })
-  hl('@string.regexp',          { fg = c.teal })
+  hl('@string.escape',          { fg = c.moss })
+  hl('@string.regexp',          { fg = c.moss })
+  hl('@string.special',         { fg = c.moss })
+  hl('@string.special.path',    { fg = c.moss })
+  hl('@string.special.url',     { fg = c.teal, underline = true })
   hl('@number',                 { link = 'Number' })
   hl('@boolean',                { link = 'Boolean' })
-  hl('@constant',               { fg = c.lavender })
-  hl('@constant.builtin',       { fg = c.lavender })
+  hl('@constant',               { fg = c.fg })
+  hl('@constant.builtin',       { fg = c.sand })
   hl('@keyword',                { link = 'Keyword' })
   hl('@keyword.function',       { fg = c.coral })
   hl('@keyword.return',         { fg = c.coral })
   hl('@keyword.import',         { fg = c.coral })
-  hl('@function',               { link = 'Function' })
-  hl('@function.call',          { fg = c.amber })
-  hl('@function.builtin',       { fg = c.amber })
+  hl('@keyword.type',           { fg = c.coral })
+  hl('@keyword.operator',       { fg = c.coral })
+  -- 関数・メソッドは「定義」だけ琥珀色で目立たせ、呼び出し側は静かな基本色にする
+  hl('@function',               { fg = c.amber })
   hl('@function.method',        { fg = c.amber })
-  hl('@function.method.call',   { fg = c.amber })
-  hl('@constructor',            { fg = c.teal })
-  hl('@type',                   { link = 'Type' })
+  hl('@function.call',          { fg = c.fg })
+  hl('@function.method.call',   { fg = c.fg })
+  hl('@function.builtin',       { fg = c.fg })
+  hl('@constructor',            { fg = c.fg })
+  hl('@type',                   { fg = c.teal })
   hl('@type.builtin',           { fg = c.teal })
+  hl('@type.definition',        { fg = c.teal })
+  hl('@module',                 { fg = c.fg })
+  hl('@namespace',              { fg = c.fg })
   hl('@variable',               { fg = c.fg })
-  hl('@variable.builtin',       { fg = c.lavender })
+  hl('@variable.builtin',       { fg = c.fg })
   hl('@variable.parameter',     { fg = c.fg })
-  hl('@variable.member',        { fg = c.sage })
-  hl('@property',               { fg = c.sage })
-  hl('@operator',               { fg = c.sand })
+  hl('@variable.member',        { fg = c.fg })
+  hl('@property',               { fg = c.fg })
+  hl('@attribute',              { fg = c.fg_dim })
+  hl('@operator',               { fg = c.fg_dim })
   hl('@punctuation.bracket',    { fg = c.fg_dim })
   hl('@punctuation.delimiter',  { fg = c.fg_dim })
+  hl('@punctuation.special',    { fg = c.fg_dim })
   hl('@tag',                    { fg = c.coral })
-  hl('@tag.attribute',          { fg = c.amber })
+  hl('@tag.attribute',          { fg = c.fg_dim })
   hl('@markup.heading.1',       { fg = c.amber, bold = true })
   hl('@markup.heading.2',       { fg = c.moss, bold = true })
   hl('@markup.heading.3',       { fg = c.teal, bold = true })
   hl('@markup.heading.4',       { fg = c.coral, bold = true })
   hl('@markup.raw',             { fg = c.moss })
   hl('@markup.link',            { fg = c.teal, underline = true })
-  hl('@markup.list',            { fg = c.sand })
+  hl('@markup.list',            { fg = c.fg_dim })
   hl('@diff.plus',              { fg = c.moss })
   hl('@diff.minus',             { fg = c.coral })
   hl('@diff.delta',             { fg = c.amber })
+
+  -- LSP Semantic Tokens の過剰な上書きを抑止する
+  -- (例: gopls の @lsp.type.namespace が "os/exec" の途中だけ別色に塗る現象を防止)
+  for _, group in ipairs({
+    '@lsp.type.namespace',
+    '@lsp.type.variable',
+    '@lsp.type.parameter',
+    '@lsp.type.property',
+    '@lsp.type.function',
+    '@lsp.type.method',
+    '@lsp.type.macro',
+    '@lsp.type.string',
+    '@lsp.type.comment',
+    '@lsp.mod.readonly',
+    '@lsp.mod.defaultLibrary',
+    '@lsp.typemod.function.defaultLibrary',
+    '@lsp.typemod.variable.defaultLibrary',
+  }) do
+    hl(group, {})
+  end
+  hl('@lsp.type.type', { fg = c.teal })
+  hl('@lsp.type.struct', { fg = c.teal })
+  hl('@lsp.type.interface', { fg = c.teal })
 
   -- LSP & Diagnostics
   hl('DiagnosticError',            { fg = c.coral })
@@ -180,14 +218,14 @@ function M.load(style)
   hl('LspReferenceWrite',          { bg = c.bg_sel, underline = true })
 
   -- Diff & GitSigns & Diffview
-  hl('DiffAdd',           { bg = c.diff_add })
-  hl('DiffChange',        { bg = c.diff_chg })
-  hl('DiffDelete',        { bg = c.diff_del, fg = c.coral })
-  hl('DiffText',          { bg = c.diff_txt })
-  hl('GitSignsAdd',       { fg = c.moss })
-  hl('GitSignsChange',    { fg = c.amber })
-  hl('GitSignsDelete',    { fg = c.coral })
-  hl('DiffviewFilePanelTitle', { fg = c.amber, bold = true })
+  hl('DiffAdd',                  { bg = c.diff_add })
+  hl('DiffChange',               { bg = c.diff_chg })
+  hl('DiffDelete',               { bg = c.diff_del, fg = c.coral })
+  hl('DiffText',                 { bg = c.diff_txt })
+  hl('GitSignsAdd',              { fg = c.moss })
+  hl('GitSignsChange',           { fg = c.amber })
+  hl('GitSignsDelete',           { fg = c.coral })
+  hl('DiffviewFilePanelTitle',   { fg = c.amber, bold = true })
   hl('DiffviewFilePanelCounter', { fg = c.moss })
 
   -- which-key.nvim
@@ -213,7 +251,7 @@ function M.load(style)
   hl('RenderMarkdownH2Bg',   { bg = c.diff_add, fg = c.moss, bold = true })
   hl('RenderMarkdownH3Bg',   { bg = c.bg_hl,    fg = c.teal, bold = true })
   hl('RenderMarkdownCode',   { bg = c.bg_dim })
-  hl('RenderMarkdownBullet', { fg = c.sand })
+  hl('RenderMarkdownBullet', { fg = c.fg_dim })
 
   -- nvim-notify
   hl('NotifyERRORBorder', { fg = c.coral })
