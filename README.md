@@ -2,8 +2,8 @@
 
 **静寂（しじま）— 色数を絞った、目に優しい森・和紙系 Neovim カラースキーム**
 
-*A calm, low-fatigue Neovim colorscheme inspired by quiet forests and warm washi paper.*
-
+*A calm, low-fatigue Neovim colorscheme inspired by quiet forests and warm washi paper.*  
+[![CI](https://github.com/moreawamori/shijima.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/moreawamori/shijima.nvim/actions/workflows/ci.yml)
 ## Variants
 
 時間帯や部屋の明るさに合わせて選べる **4つのバリアント** を用意しています。ダーク3種は明度だけでなく**色温度とコントラスト設計**を分けており、切り替えた瞬間に作業空間の空気感が変わります。
