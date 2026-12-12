@@ -34,10 +34,10 @@ func parseDiffHunks(diffText string) []parsedHunk {
 """
 
 VARIANT_LABELS = [
-    ('deep', '深夜向け・極深の炭墨'),
-    ('moss', '標準ダーク・深い苔スレート'),
-    ('mist', 'ソフトダーク・朝霧のスレート青灰'),
-    ('day',  '日向のクリーム和紙'),
+    ('deep', '墨 (Sumi)・深夜向け低ハレーション'),
+    ('moss', '苔 (Moss)・標準ダーク'),
+    ('mist', '鈍色霧 (Mist)・ソフトダーク'),
+    ('day',  '生成り和紙 (Washi)・ライト'),
 ]
 
 

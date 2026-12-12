@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify WCAG 2.1, APCA Lc, and OKLCH balance for lua/shijima/palette.lua."""
+"""Verify WCAG 2.1, APCA Lc, and OKLCH iso-luminance for lua/shijima/palette.lua."""
 
 from __future__ import annotations
 
@@ -21,6 +21,9 @@ MIN_WCAG = {
     'sand': 4.5,
     'lavender': 4.5,
 }
+
+ISO_ACCENT_KEYS = ('moss', 'teal', 'amber', 'coral', 'sand', 'lavender')
+MAX_ACCENT_DELTA_L = 0.010
 
 
 def hex_to_rgb(h: str) -> tuple[float, float, float]:
@@ -104,23 +107,36 @@ def main() -> int:
         p = palettes[name]
         bg = p['bg']
         bL, bC, bH = rgb_to_oklch(bg)
-        print(f'=== {name.upper()} bg={bg} OKLCH(L={bL:.3f}, C={bC:.3f}, H={bH:5.1f}) ===')
+        accent_Ls = [rgb_to_oklch(p[k])[0] for k in ISO_ACCENT_KEYS]
+        delta_L = max(accent_Ls) - min(accent_Ls)
+        iso_ok = delta_L <= MAX_ACCENT_DELTA_L
+        if not iso_ok:
+            failures.append(f'{name} iso-luminance: delta_L={delta_L:.4f} > {MAX_ACCENT_DELTA_L:.3f}')
+
+        print(
+            f'=== {name.upper()} bg={bg} OKLCH(L={bL:.3f}, C={bC:.3f}, H={bH:5.1f}) '
+            f'accent ΔL={delta_L:.4f} ({"OK" if iso_ok else "FAIL"}) ==='
+        )
         for key, threshold in MIN_WCAG.items():
             val = p[key]
+            L, C, H = rgb_to_oklch(val)
             cr = wcag_ratio(val, bg)
             lc = apca_lc(val, bg)
             status = 'OK' if cr >= threshold else 'FAIL'
             if status == 'FAIL':
                 failures.append(f'{name}.{key} ({val}): WCAG {cr:.2f} < {threshold:.2f}')
-            print(f'  [{status:4s}] {key:10s} {val}  WCAG={cr:5.2f} (min {threshold:4.1f})  APCA={lc:6.1f}')
+            print(
+                f'  [{status:4s}] {key:10s} {val}  L={L:.3f} C={C:.3f}  '
+                f'WCAG={cr:5.2f} (min {threshold:4.1f})  APCA={lc:6.1f}'
+            )
 
     if failures:
-        print('\nContrast check FAILED:', file=sys.stderr)
+        print('\nContrast / iso-luminance check FAILED:', file=sys.stderr)
         for item in failures:
             print(f'  - {item}', file=sys.stderr)
         return 1
 
-    print('\nAll contrast checks passed.')
+    print('\nAll contrast and OKLCH iso-luminance checks passed.')
     return 0
 
 

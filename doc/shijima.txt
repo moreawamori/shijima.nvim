@@ -23,10 +23,10 @@ keeping diagnostic errors (`error`) visually distinct from keywords.
 
 Shijima provides four distinct variants:
 
-    `deep`      Deep charcoal ink for late-night coding (`#131514`)
-    `moss`      Default forest moss slate (`#1C2420`)
-    `mist`      Soft blue-grey slate for daytime dark sessions (`#262D33`)
-    `day`       Warm washi paper light theme (`#FAF5E8`)
+    `deep`      Sumi ink charcoal for low-halation late-night coding (`#151513`)
+    `moss`      Default deep forest moss green (`#1B231D`)
+    `mist`      Neutral mist grey for daytime dark sessions (`#2D2D2A`)
+    `day`       Warm unbleached washi paper light theme (`#F7F2E7`)
 
 When calling `:colorscheme shijima` without specifying a variant, Shijima
 automatically selects `day` if `'background'` is set to `"light"`.

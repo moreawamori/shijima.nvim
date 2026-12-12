@@ -10,18 +10,18 @@
 
 | Variant | Background | Concept |
 | :--- | :--- | :--- |
-| **`deep`** | `#131514` | 深夜向け・極深の炭墨。暗い部屋でのハレーションを抑えた低刺激ダーク |
-| **`moss`** *(default)* | `#1C2420` | 標準ダーク・深い苔スレート。普段使いに最適な基準バランス |
-| **`mist`** | `#262D33` | ソフトダーク・朝霧のスレート青灰。明るい部屋や日中のダーク作業向け |
-| **`day`** | `#FAF5E8` | 日向のクリーム和紙。純白の眩しさを排しつつ WCAG AA 基準の視認性を確保 |
+| **`deep`** | `#151513` | 墨（Sumi）。深夜・暗室でのハレーションを抑えた極低刺激ダーク |
+| **`moss`** *(default)* | `#1B231D` | 苔（Moss）。中波長中心で最も眼精疲労の少ない標準ダーク |
+| **`mist`** | `#2D2D2A` | 鈍色霧（Mist）。明るい部屋や日中のダーク作業向けソフトダーク |
+| **`day`** | `#F7F2E7` | 生成り和紙（Washi）。墨文字×等輝度アクセントの眩しさゼロライト |
 
 ### Preview
 
-| **deep** — 深夜の炭墨 (`#131514`) | **moss** — 深い苔スレート (`#1C2420`) |
+| **deep** — 墨 (`#151513`) | **moss** — 苔 (`#1B231D`) |
 | :---: | :---: |
 | ![shijima-deep preview](assets/shijima_deep.png) | ![shijima-moss preview](assets/shijima_moss.png) |
 
-| **mist** — 朝霧のスレート青灰 (`#262D33`) | **day** — 日向のクリーム和紙 (`#FAF5E8`) |
+| **mist** — 鈍色霧 (`#2D2D2A`) | **day** — 生成り和紙 (`#F7F2E7`) |
 | :---: | :---: |
 | ![shijima-mist preview](assets/shijima_mist.png) | ![shijima-day preview](assets/shijima_day.png) |
 
@@ -30,7 +30,7 @@
 - **色数を絞った構文ハイライト**: 過剰なレインボー着色を避け、「コメント・文字列・キーワード・定義/型」の4主役割を中心に配色。関数は**定義のみ**を琥珀色（`amber`）で際立たせ、呼び出し側は静かな基本文字色に抑えています。
 - **控えめな補助色とエラー分離**: 構造体フィールド・プロパティ（`sage`）と組み込み定数（`lavender`）には低彩度の補助色を割り当て、エラー色（`error`）をキーワード（`coral`）から独立させることで、静かさとコードのスキャン性を両立しています。
 - **LSP Semantic Tokens の過剰上書きを抑止**: `gopls` などが文字列や基本識別子に意図しない色を上書きする現象を抑え、Treesitter ベースの落ち着いた見た目を維持します。
-- **目の疲れにくいコントラスト設計**: 純黒・純白を避けつつ、コメントやライトモードのアクセント色まで WCAG 基準を意識した読みやすさを確保しています（`python3 scripts/check_contrast.py` で自動検証可能）。
+- **OKLCH 等輝度・色収差回避設計**: 全構文アクセントの知覚明度（OKLCH `L`）を `ΔL ≤ 0.002` に揃え、彩度も低〜中彩度に抑えることで視線移動時の網膜負荷を最小化。中波長帯（若苔・浅葱・黄土・柿渋）を中心に据え、WCAG / APCA と等輝度を `python3 scripts/check_contrast.py` で自動検証しています。
 
 ## Installation
 
@@ -138,18 +138,18 @@ require('lualine').setup({
 <!-- PALETTE:START -->
 | Role | `deep` | `moss` | `mist` | `day` |
 | :--- | :---: | :---: | :---: | :---: |
-| `bg` | `#131514` | `#1C2420` | `#262D33` | `#FAF5E8` |
-| `bg_hl` | `#1C201E` | `#26312B` | `#303940` | `#EBE2CC` |
-| `fg` | `#C8C3B5` | `#D8D4C5` | `#DCDCE0` | `#302C26` |
-| `comment` | `#757F77` | `#7E8D83` | `#8A97A3` | `#7A705F` |
-| `moss` *(String)* | `#8DB082` | `#99BC8F` | `#95BF9E` | `#347A3C` |
-| `teal` *(Type)* | `#75A69D` | `#7EB5AA` | `#7EC0C4` | `#187283` |
-| `amber` *(Function)* | `#D4AE6A` | `#DAB774` | `#E0C082` | `#9A6008` |
-| `coral` *(Keyword)* | `#C97B73` | `#D2847C` | `#D98B8B` | `#B8422A` |
-| `error` *(Error)* | `#E06C65` | `#E5746B` | `#EB7A7A` | `#C92A2A` |
-| `sage` *(Field)* | `#A6B8A0` | `#B2C4AA` | `#AEC4B6` | `#457353` |
-| `sand` *(Number)* | `#BF9E78` | `#C7A882` | `#CFB28D` | `#9B551D` |
-| `lavender` *(Builtin)* | `#A89EC2` | `#ADA5C8` | `#B5AEE0` | `#7248A3` |
+| `bg` | `#151513` | `#1B231D` | `#2D2D2A` | `#F7F2E7` |
+| `bg_hl` | `#20201D` | `#262F29` | `#383935` | `#EAE3D2` |
+| `fg` | `#C7C4BA` | `#D2CFC4` | `#DAD7CF` | `#2F2B25` |
+| `comment` | `#7F7F77` | `#808B82` | `#94948C` | `#797265` |
+| `moss` *(String)* | `#8DB28D` | `#92B892` | `#9FC59F` | `#3C7740` |
+| `teal` *(Type)* | `#7DB2AF` | `#83B8B5` | `#91C4C2` | `#167678` |
+| `amber` *(Function)* | `#C1A071` | `#C9A674` | `#D5B383` | `#8C5C0F` |
+| `coral` *(Keyword)* | `#D09688` | `#D99B8C` | `#E4A89A` | `#A34737` |
+| `error` *(Error)* | `#E57B72` | `#EC7F76` | `#F48980` | `#B32325` |
+| `sage` *(Field)* | `#AAB7A7` | `#AFBEAB` | `#BBC9B8` | `#4D694D` |
+| `sand` *(Number)* | `#C19F81` | `#C9A486` | `#D5B193` | `#90582A` |
+| `lavender` *(Builtin)* | `#A5A2C2` | `#ABA8C9` | `#B8B5D5` | `#6D5A9D` |
 <!-- PALETTE:END -->
 
 ## License
