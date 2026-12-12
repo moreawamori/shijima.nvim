@@ -1,17 +1,8 @@
-&lt;div align=&quot;center&quot;&gt;
-
 # shijima.nvim
 
 **静寂（しじま）— 色数を絞った、目に優しい森・和紙系 Neovim カラースキーム**
 
 *A calm, low-fatigue Neovim colorscheme inspired by quiet forests and warm washi paper.*
-
-
-
-
-&lt;/div&gt;
-
----
 
 ## Variants
 
@@ -26,43 +17,24 @@
 
 ### Preview
 
-&lt;table&gt;
-  &lt;tr&gt;
-    &lt;td align=&quot;center&quot; width=&quot;50%&quot;&gt;
-      &lt;strong&gt;deep&lt;/strong&gt; — 深夜の炭墨 (&lt;code&gt;#131514&lt;/code&gt;)&lt;br /&gt;
-      &lt;img src=&quot;assets/shijima_deep.png&quot; alt=&quot;shijima-deep preview&quot; /&gt;
-    &lt;/td&gt;
-    &lt;td align=&quot;center&quot; width=&quot;50%&quot;&gt;
-      &lt;strong&gt;moss&lt;/strong&gt; — 深い苔スレート (&lt;code&gt;#1C2420&lt;/code&gt;)&lt;br /&gt;
-      &lt;img src=&quot;assets/shijima_moss.png&quot; alt=&quot;shijima-moss preview&quot; /&gt;
-    &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-    &lt;td align=&quot;center&quot; width=&quot;50%&quot;&gt;
-      &lt;strong&gt;mist&lt;/strong&gt; — 朝霧のスレート青灰 (&lt;code&gt;#262D33&lt;/code&gt;)&lt;br /&gt;
-      &lt;img src=&quot;assets/shijima_mist.png&quot; alt=&quot;shijima-mist preview&quot; /&gt;
-    &lt;/td&gt;
-    &lt;td align=&quot;center&quot; width=&quot;50%&quot;&gt;
-      &lt;strong&gt;day&lt;/strong&gt; — 日向のクリーム和紙 (&lt;code&gt;#FAF5E8&lt;/code&gt;)&lt;br /&gt;
-      &lt;img src=&quot;assets/shijima_day.png&quot; alt=&quot;shijima-day preview&quot; /&gt;
-    &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/table&gt;
+| **deep** — 深夜の炭墨 (`#131514`) | **moss** — 深い苔スレート (`#1C2420`) |
+| :---: | :---: |
+| ![shijima-deep preview](assets/shijima_deep.png) | ![shijima-moss preview](assets/shijima_moss.png) |
 
----
+| **mist** — 朝霧のスレート青灰 (`#262D33`) | **day** — 日向のクリーム和紙 (`#FAF5E8`) |
+| :---: | :---: |
+| ![shijima-mist preview](assets/shijima_mist.png) | ![shijima-day preview](assets/shijima_day.png) |
 
 ## Design Philosophy
 
 - **色数を絞った構文ハイライト**: 過剰なレインボー着色を避け、「コメント・文字列・キーワード・定義/型」の4主役割を中心に配色。関数は**定義のみ**を琥珀色（`amber`）で際立たせ、呼び出し側は静かな基本文字色に抑えています。
 - **控えめな補助色とエラー分離**: 構造体フィールド・プロパティ（`sage`）と組み込み定数（`lavender`）には低彩度の補助色を割り当て、エラー色（`error`）をキーワード（`coral`）から独立させることで、静かさとコードのスキャン性を両立しています。
 - **LSP Semantic Tokens の過剰上書きを抑止**: `gopls` などが文字列や基本識別子に意図しない色を上書きする現象を抑え、Treesitter ベースの落ち着いた見た目を維持します。
-- **目の疲れにくいコントラスト設計**: 純黒・純白を避けつつ、コメントやライトモードのアクセント色まで読みやすさを確保しています。
-
----
+- **目の疲れにくいコントラスト設計**: 純黒・純白を避けつつ、コメントやライトモードのアクセント色まで WCAG 基準を意識した読みやすさを確保しています（`python3 scripts/check_contrast.py` で自動検証可能）。
 
 ## Installation
 
-### [lazy.nvim](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Ffolke%2Flazy.nvim)
+### [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
 {
@@ -95,13 +67,11 @@ require('shijima').setup({
 vim.cmd.colorscheme('shijima')
 ```
 
----
-
 ## Usage
 
 ### バリアントの切り替え
 
-`:Shijima` コマンドでいつでもリアルタイムに切り替えられます（タブ補完対応、`lualine` が読み込み済みならステータスライン配色も自動同期します）。
+`:Shijima` コマンドでいつでもリアルタイムに切り替えられます（タブ補完対応、`lualine` が `shijima` または `auto` テーマで利用中なら設定を保持したまま自動同期します）。
 
 ```vim
 :Shijima deep
@@ -127,6 +97,13 @@ require('shijima').setup({
   italic_comments = false, -- コメントをイタリック体にする
   transparent = false,     -- 背景を透過する
   dim_inactive = false,    -- 非アクティブウィンドウの背景を一段暗くする
+  on_colors = function(colors)
+    -- パレット色の個別調整
+  end,
+  on_highlights = function(hl, colors)
+    -- ハイライトグループの個別上書き
+    -- hl('Comment', { fg = colors.comment, italic = true })
+  end,
 })
 ```
 
@@ -142,22 +119,19 @@ require('lualine').setup({
 })
 ```
 
----
-
 ## Supported Plugins
 
 - **Treesitter** (Neovim 0.12 クエリ対応)
 - **LSP & Diagnostics** (Semantic Tokens 調整・VirtualText・Undercurl・References)
 - **lualine.nvim** (バリアント自動同期テーマ同梱)
+- **blink.cmp** / **nvim-cmp** / **Copilot** (`CopilotSuggestion`)
+- **Telescope** / **fzf-lua** / **snacks.nvim** (Picker)
 - **gitsigns.nvim** / **diffview.nvim**
 - **which-key.nvim**
-- **snacks.nvim** (Picker)
 - **indent-blankline.nvim**
 - **render-markdown.nvim**
 - **nvim-notify**
 - **Terminal 16 colors** (通常色 / Bright 色分離)
-
----
 
 ## Palette
 
@@ -176,8 +150,6 @@ require('lualine').setup({
 | `sand` *(Number)* | `#BF9E78` | `#C7A882` | `#CFB28D` | `#9B551D` |
 | `lavender` *(Builtin)* | `#A89EC2` | `#ADA5C8` | `#B5AEE0` | `#7248A3` |
 
----
-
 ## License
 
-[MIT License](https://www.google.com/search?q=LICENSE) © 2026 moreawamori
+[MIT License](LICENSE) © 2026 moreawamori
