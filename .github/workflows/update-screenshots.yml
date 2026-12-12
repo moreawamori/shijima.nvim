@@ -1,0 +1,44 @@
+name: Update Screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lua/shijima/**'
+      - 'scripts/generate_screenshots.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Neovim, Noto CJK fonts, and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq neovim fonts-noto-cjk python3-pil
+
+      - name: Regenerate screenshots from Neovim
+        run: python3 scripts/generate_screenshots.py
+
+      - name: Commit updated screenshots
+        run: |
+          if git diff --quiet assets/; then
+            echo "No screenshot changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/shijima_*.png
+          git commit -m "chore(assets): update variant screenshots [skip ci]"
+          git push

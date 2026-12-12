@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Neovim
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq neovim
+
+      - name: Verify WCAG / APCA contrast ratios
+        run: python3 scripts/check_contrast.py
+
+      - name: Neovim runtime smoke test
+        run: |
+          nvim --headless -n -u NONE \
+            --cmd "set rtp+=$PWD" \
+            +"runtime plugin/shijima.lua" \
+            +"lua
+              local shijima = require('shijima')
+              local hook_calls = 0
+              shijima.setup({
+                dim_inactive = true,
+                on_colors = function(c) c._checked = true end,
+                on_highlights = function(hl, c)
+                  assert(c._checked, 'on_colors did not run')
+                  hook_calls = hook_calls + 1
+                  hl('ShijimaSmokeTest', { fg = c.amber })
+                end,
+              })
+              for _, v in ipairs({ 'deep', 'moss', 'mist', 'day' }) do
+                vim.cmd('Shijima ' .. v)
+                assert(vim.g.colors_name == 'shijima-' .. v, 'unexpected colors_name: ' .. tostring(vim.g.colors_name))
+                local lualine_theme = dofile('lua/lualine/themes/shijima.lua')
+                assert(lualine_theme.normal and lualine_theme.normal.a.bg, 'invalid lualine theme')
+              end
+              assert(hook_calls == 4, 'expected 4 hook calls, got ' .. hook_calls)
+              print('All Neovim smoke tests passed.')
+            " \
+            +qa!
