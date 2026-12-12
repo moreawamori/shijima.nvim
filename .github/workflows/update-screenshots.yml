@@ -1,4 +1,4 @@
-name: Update Screenshots
+name: Update Screenshots & Palette Docs
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - 'lua/shijima/**'
       - 'scripts/generate_screenshots.py'
+      - 'scripts/sync_readme.py'
   workflow_dispatch:
 
 permissions:
@@ -31,14 +32,17 @@ jobs:
       - name: Regenerate screenshots from Neovim
         run: python3 scripts/generate_screenshots.py
 
-      - name: Commit updated screenshots
+      - name: Sync README palette table
+        run: python3 scripts/sync_readme.py
+
+      - name: Commit updated screenshots and README
         run: |
-          if git diff --quiet assets/; then
-            echo "No screenshot changes detected."
+          if git diff --quiet assets/ README.md; then
+            echo "No asset or README changes detected."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/shijima_*.png
-          git commit -m "chore(assets): update variant screenshots [skip ci]"
+          git add assets/shijima_*.png README.md
+          git commit -m "chore(assets): update screenshots and palette docs [skip ci]"
           git push

@@ -135,6 +135,7 @@ require('lualine').setup({
 
 ## Palette
 
+<!-- PALETTE:START -->
 | Role | `deep` | `moss` | `mist` | `day` |
 | :--- | :---: | :---: | :---: | :---: |
 | `bg` | `#131514` | `#1C2420` | `#262D33` | `#FAF5E8` |
@@ -149,6 +150,7 @@ require('lualine').setup({
 | `sage` *(Field)* | `#A6B8A0` | `#B2C4AA` | `#AEC4B6` | `#457353` |
 | `sand` *(Number)* | `#BF9E78` | `#C7A882` | `#CFB28D` | `#9B551D` |
 | `lavender` *(Builtin)* | `#A89EC2` | `#ADA5C8` | `#B5AEE0` | `#7248A3` |
+<!-- PALETTE:END -->
 
 ## License
 

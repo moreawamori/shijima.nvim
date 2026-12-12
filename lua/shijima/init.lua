@@ -39,7 +39,7 @@ function M.get_palette(style)
 end
 
 function M.load(style)
-  local target = style or M.config.style or 'moss'
+  local target = style or (vim.o.background == 'light' and 'day' or M.config.style) or 'moss'
   if not palette_mod.palettes[target] then
     target = 'moss'
   end
@@ -90,8 +90,9 @@ function M.load(style)
   hl('StatusLineNC',   { fg = c.fg_dim, bg = c.bg_dim })
   hl('WinBar',         { fg = c.fg, bg = bg, bold = true })
   hl('WinBarNC',       { fg = c.fg_dim, bg = bg_nc })
-  hl('TabLine',        { fg = c.fg_dim, bg = c.bg_dim })
-  hl('TabLineFill',    { bg = c.bg_dim })
+  local bg_ui = M.config.transparent and 'NONE' or c.bg_dim
+  hl('TabLine',        { fg = c.fg_dim, bg = bg_ui })
+  hl('TabLineFill',    { bg = bg_ui })
   hl('TabLineSel',     { fg = c.bg, bg = c.moss, bold = true })
   hl('WinSeparator',   { fg = c.border })
   hl('VertSplit',      { fg = c.border })
@@ -103,7 +104,7 @@ function M.load(style)
   hl('PmenuMatchSel',  { fg = c.bg, bg = c.moss, bold = true })
   hl('NonText',        { fg = c.line_nr })
   hl('Whitespace',     { fg = c.line_nr })
-  hl('EndOfBuffer',    { fg = c.line_nr })
+  hl('EndOfBuffer',    { fg = c.line_nr, bg = bg })
   hl('Directory',      { fg = c.teal, bold = true })
   hl('Title',          { fg = c.amber, bold = true })
   hl('Question',       { fg = c.moss })

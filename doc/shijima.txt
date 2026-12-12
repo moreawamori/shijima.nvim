@@ -1,0 +1,91 @@
+*shijima.txt*   A calm forest and washi paper colorscheme for Neovim
+
+==============================================================================
+CONTENTS                                                    *shijima-contents*
+
+    1. Introduction ............................ |shijima-introduction|
+    2. Variants ................................ |shijima-variants|
+    3. Configuration ........................... |shijima-configuration|
+    4. Commands ................................ |shijima-commands|
+    5. lualine Integration ..................... |shijima-lualine|
+
+==============================================================================
+1. INTRODUCTION                                         *shijima-introduction*
+
+Shijima (静寂) is a low-fatigue Neovim colorscheme inspired by quiet forests
+and warm washi paper. Syntax colors are intentionally restrained to four core
+roles (comments, strings, keywords, definitions/types) with subtle secondary
+accents for struct fields (`sage`) and built-in constants (`lavender`), while
+keeping diagnostic errors (`error`) visually distinct from keywords.
+
+==============================================================================
+2. VARIANTS                                                 *shijima-variants*
+
+Shijima provides four distinct variants:
+
+    `deep`      Deep charcoal ink for late-night coding (`#131514`)
+    `moss`      Default forest moss slate (`#1C2420`)
+    `mist`      Soft blue-grey slate for daytime dark sessions (`#262D33`)
+    `day`       Warm washi paper light theme (`#FAF5E8`)
+
+When calling `:colorscheme shijima` without specifying a variant, Shijima
+automatically selects `day` if `'background'` is set to `"light"`.
+
+==============================================================================
+3. CONFIGURATION                                       *shijima-configuration*
+
+Configure Shijima via `require('shijima').setup(opts)` before loading the
+colorscheme: >lua
+
+    require('shijima').setup({
+      style = 'moss',          -- 'deep' | 'moss' | 'mist' | 'day'
+      italic_comments = false, -- Render comments in italics
+      transparent = false,     -- Transparent editor background
+      dim_inactive = false,    -- Dim inactive windows with bg_dim
+      on_colors = function(colors)
+        -- Override palette colors before highlights are applied
+      end,
+      on_highlights = function(hl, colors)
+        -- Override individual highlight groups
+        -- hl('Comment', { fg = colors.comment, italic = true })
+      end,
+    })
+    vim.cmd.colorscheme('shijima')
+<
+
+==============================================================================
+4. COMMANDS                                                 *shijima-commands*
+
+                                                                    *:Shijima*
+:Shijima [variant]
+    Switch to the specified variant (`deep`, `moss`, `mist`, or `day`) with
+    command-line completion. When omitted, reloads the default variant (or
+    `day` when `'background'` is `"light"`).
+
+You can also load any variant directly via `:colorscheme`: >vim
+
+    :colorscheme shijima-deep
+    :colorscheme shijima-moss
+    :colorscheme shijima-mist
+    :colorscheme shijima-day
+<
+
+==============================================================================
+5. LUALINE INTEGRATION                                       *shijima-lualine*
+
+Shijima bundles a `lualine.nvim` theme that automatically tracks the active
+variant: >lua
+
+    require('lualine').setup({
+      options = {
+        theme = 'shijima',
+      },
+    })
+<
+
+Switching variants with `:Shijima` automatically refreshes lualine while
+preserving your existing lualine configuration when `theme` is `'shijima'` or
+`'auto'`.
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
