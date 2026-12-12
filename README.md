@@ -153,7 +153,7 @@ Primarily tested in my own Neovim 0.12 setup:
 
 ## Notes
 
-- This colorscheme is built primarily for my personal Neovim setup, so not every language or plugin is exhaustively covered. If something looks off, you can tweak it with `on_highlights`, and issues or PRs are welcome.
+- This colorscheme is built primarily for my personal Neovim setup, so not every language or plugin is exhaustively covered.
 - Parts of the palette tuning, highlight definitions, and CI scripts were created with the help of AI.
 
 ## License
