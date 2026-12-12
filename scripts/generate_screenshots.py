@@ -37,7 +37,7 @@ VARIANT_LABELS = [
     ('deep', '墨 (Sumi)・深夜向け低ハレーション'),
     ('moss', '苔 (Moss)・標準ダーク'),
     ('mist', '鈍色霧 (Mist)・ソフトダーク'),
-    ('day',  '生成り和紙 (Washi)・ライト'),
+    ('day',  '古紙和紙 (Dusk Paper)・ライト'),
 ]
 
 
@@ -59,9 +59,10 @@ def dump_from_nvim(repo: pathlib.Path, work: pathlib.Path, variant: str) -> dict
 local s = require('shijima')
 s.load('{variant}')
 local c = s.get_palette('{variant}')
-vim.api.nvim_set_hl(0, 'ShijimaField', {{ fg = c.sage }})
-vim.api.nvim_set_hl(0, 'ShijimaBuiltin', {{ fg = c.lavender }})
-vim.api.nvim_set_hl(0, 'ShijimaDim', {{ fg = c.fg_dim }})
+vim.api.nvim_set_hl(0, 'ShijimaField', {{ link = '@variable.member' }})
+vim.api.nvim_set_hl(0, 'ShijimaBuiltin', {{ link = '@constant.builtin' }})
+vim.api.nvim_set_hl(0, 'ShijimaCall', {{ link = '@function.call' }})
+vim.api.nvim_set_hl(0, 'ShijimaDim', {{ link = '@punctuation.bracket' }})
 vim.cmd([[
   syntax clear
   syntax match Comment "//.*$"
@@ -71,6 +72,7 @@ vim.cmd([[
   syntax keyword Type string int parsedHunk
   syntax keyword ShijimaBuiltin nil true false
   syntax match Function "\\<parseDiffHunks\\>"
+  syntax match ShijimaCall "\\<\\(MustCompile\\|ReplaceAll\\|TrimSpace\\|Split\\|TrimRight\\|collectHunks\\)\\>"
   syntax match ShijimaField "\\<\\(Header\\|Summary\\|Patch\\|LineNr\\)\\>"
   syntax match ShijimaDim "[{{}}()\\[\\],:=]"
 ]])
