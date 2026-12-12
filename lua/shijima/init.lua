@@ -7,9 +7,20 @@ M.config = {
   style = 'moss', -- 'deep' | 'moss' | 'mist' | 'day'
   italic_comments = false,
   transparent = false,
+  dim_inactive = false,
 }
 
 M.current_style = 'moss'
+
+local function shift_hex(hex, delta)
+  local r = tonumber(hex:sub(2, 3), 16)
+  local g = tonumber(hex:sub(4, 5), 16)
+  local b = tonumber(hex:sub(6, 7), 16)
+  local function clamp(v)
+    return math.max(0, math.min(255, v))
+  end
+  return string.format('#%02X%02X%02X', clamp(r + delta), clamp(g + delta), clamp(b + delta))
+end
 
 function M.setup(opts)
   M.config = vim.tbl_deep_extend('force', M.config, opts or {})
@@ -40,13 +51,14 @@ function M.load(style)
   vim.g.colors_name = 'shijima-' .. target
 
   local bg = M.config.transparent and 'NONE' or c.bg
+  local bg_nc = (M.config.dim_inactive and not M.config.transparent) and c.bg_dim or bg
   local hl = function(group, opts)
     vim.api.nvim_set_hl(0, group, opts)
   end
 
   -- Editor UI
   hl('Normal',         { fg = c.fg, bg = bg })
-  hl('NormalNC',       { fg = c.fg, bg = bg })
+  hl('NormalNC',       { fg = c.fg, bg = bg_nc })
   hl('NormalFloat',    { fg = c.fg, bg = c.bg_dim })
   hl('FloatBorder',    { fg = c.border, bg = c.bg_dim })
   hl('FloatTitle',     { fg = c.amber, bg = c.bg_dim, bold = true })
@@ -60,9 +72,9 @@ function M.load(style)
   hl('Folded',         { fg = c.fg_dim, bg = c.bg_hl })
   hl('Visual',         { bg = c.bg_sel })
   hl('VisualNOS',      { bg = c.bg_sel })
-  hl('Search',         { fg = c.bg, bg = c.amber })
-  hl('IncSearch',      { fg = c.bg, bg = c.coral, bold = true })
-  hl('CurSearch',      { fg = c.bg, bg = c.coral, bold = true })
+  hl('Search',         { fg = c.amber, bg = c.bg_sel, bold = true })
+  hl('IncSearch',      { fg = c.bg, bg = c.amber, bold = true })
+  hl('CurSearch',      { fg = c.bg, bg = c.amber, bold = true })
   hl('Substitute',     { fg = c.bg, bg = c.moss })
   hl('MatchParen',     { fg = c.amber, bg = c.bg_sel, bold = true })
   hl('StatusLine',     { fg = c.fg, bg = c.bg_hl })
@@ -86,12 +98,12 @@ function M.load(style)
   hl('Question',       { fg = c.moss })
   hl('MoreMsg',        { fg = c.moss })
   hl('WarningMsg',     { fg = c.amber, bold = true })
-  hl('ErrorMsg',       { fg = c.coral, bold = true })
+  hl('ErrorMsg',       { fg = c.error, bold = true })
 
   -- =========================================================================
   -- 静寂 (Shijima) 構文カラー設計:
-  -- 色数を「コメント / 文字列 / キーワード / 定義・型」の 4 役割に絞り、
-  -- 変数・フィールド・関数呼び出し・演算子・記号は静かな基本文字色に統一する
+  -- 色数を「コメント / 文字列 / キーワード / 定義・型」の 4 主役割に絞り、
+  -- フィールド (sage)・組み込み定数 (lavender) は控えめな補助色に留める
   -- =========================================================================
   hl('Comment',        { fg = c.comment, italic = M.config.italic_comments })
   hl('String',         { fg = c.moss })
@@ -99,7 +111,7 @@ function M.load(style)
   hl('Constant',       { fg = c.fg })
   hl('Number',         { fg = c.sand })
   hl('Float',          { fg = c.sand })
-  hl('Boolean',        { fg = c.sand })
+  hl('Boolean',        { fg = c.lavender })
   hl('Identifier',     { fg = c.fg })
   hl('Function',       { fg = c.amber })
   hl('Statement',      { fg = c.coral })
@@ -121,7 +133,7 @@ function M.load(style)
   hl('SpecialChar',    { fg = c.moss })
   hl('Delimiter',      { fg = c.fg_dim })
   hl('Underlined',     { fg = c.teal, underline = true })
-  hl('Error',          { fg = c.coral })
+  hl('Error',          { fg = c.error })
   hl('Todo',           { fg = c.bg, bg = c.amber, bold = true })
 
   -- Treesitter (Neovim 0.12) — 過剰な色分けを抑えてコードの骨格だけ静かに際立たせる
@@ -135,7 +147,7 @@ function M.load(style)
   hl('@number',                 { link = 'Number' })
   hl('@boolean',                { link = 'Boolean' })
   hl('@constant',               { fg = c.fg })
-  hl('@constant.builtin',       { fg = c.sand })
+  hl('@constant.builtin',       { fg = c.lavender })
   hl('@keyword',                { link = 'Keyword' })
   hl('@keyword.function',       { fg = c.coral })
   hl('@keyword.return',         { fg = c.coral })
@@ -157,8 +169,8 @@ function M.load(style)
   hl('@variable',               { fg = c.fg })
   hl('@variable.builtin',       { fg = c.fg })
   hl('@variable.parameter',     { fg = c.fg })
-  hl('@variable.member',        { fg = c.fg })
-  hl('@property',               { fg = c.fg })
+  hl('@variable.member',        { fg = c.sage })
+  hl('@property',               { fg = c.sage })
   hl('@attribute',              { fg = c.fg_dim })
   hl('@operator',               { fg = c.fg_dim })
   hl('@punctuation.bracket',    { fg = c.fg_dim })
@@ -199,17 +211,19 @@ function M.load(style)
   hl('@lsp.type.type', { fg = c.teal })
   hl('@lsp.type.struct', { fg = c.teal })
   hl('@lsp.type.interface', { fg = c.teal })
+  hl('@lsp.typemod.function.declaration', { fg = c.amber })
+  hl('@lsp.typemod.method.declaration', { fg = c.amber })
 
   -- LSP & Diagnostics
-  hl('DiagnosticError',            { fg = c.coral })
+  hl('DiagnosticError',            { fg = c.error })
   hl('DiagnosticWarn',             { fg = c.amber })
   hl('DiagnosticInfo',             { fg = c.teal })
   hl('DiagnosticHint',             { fg = c.moss })
-  hl('DiagnosticVirtualTextError', { fg = c.coral, bg = c.diff_del })
+  hl('DiagnosticVirtualTextError', { fg = c.error, bg = c.diff_del })
   hl('DiagnosticVirtualTextWarn',  { fg = c.amber, bg = c.diff_chg })
   hl('DiagnosticVirtualTextInfo',  { fg = c.teal,  bg = c.bg_hl })
   hl('DiagnosticVirtualTextHint',  { fg = c.moss,  bg = c.diff_add })
-  hl('DiagnosticUnderlineError',   { undercurl = true, sp = c.coral })
+  hl('DiagnosticUnderlineError',   { undercurl = true, sp = c.error })
   hl('DiagnosticUnderlineWarn',    { undercurl = true, sp = c.amber })
   hl('DiagnosticUnderlineInfo',    { undercurl = true, sp = c.teal })
   hl('DiagnosticUnderlineHint',    { undercurl = true, sp = c.moss })
@@ -254,15 +268,16 @@ function M.load(style)
   hl('RenderMarkdownBullet', { fg = c.fg_dim })
 
   -- nvim-notify
-  hl('NotifyERRORBorder', { fg = c.coral })
+  hl('NotifyERRORBorder', { fg = c.error })
   hl('NotifyWARNBorder',  { fg = c.amber })
   hl('NotifyINFOBorder',  { fg = c.teal })
   hl('NotifyDEBUGBorder', { fg = c.comment })
-  hl('NotifyERRORTitle',  { fg = c.coral })
+  hl('NotifyERRORTitle',  { fg = c.error })
   hl('NotifyWARNTitle',   { fg = c.amber })
   hl('NotifyINFOTitle',   { fg = c.teal })
 
-  -- Terminal 16 colors
+  -- Terminal 16 colors (Bright 側 8-15 を通常色と明確に分離)
+  local bright_delta = c.is_light and -18 or 18
   vim.g.terminal_color_0  = c.bg_dim
   vim.g.terminal_color_1  = c.coral
   vim.g.terminal_color_2  = c.moss
@@ -272,13 +287,13 @@ function M.load(style)
   vim.g.terminal_color_6  = c.sage
   vim.g.terminal_color_7  = c.fg
   vim.g.terminal_color_8  = c.comment
-  vim.g.terminal_color_9  = c.coral
-  vim.g.terminal_color_10 = c.moss
-  vim.g.terminal_color_11 = c.amber
-  vim.g.terminal_color_12 = c.teal
-  vim.g.terminal_color_13 = c.lavender
-  vim.g.terminal_color_14 = c.sage
-  vim.g.terminal_color_15 = c.fg
+  vim.g.terminal_color_9  = shift_hex(c.error, bright_delta)
+  vim.g.terminal_color_10 = shift_hex(c.moss, bright_delta)
+  vim.g.terminal_color_11 = shift_hex(c.amber, bright_delta)
+  vim.g.terminal_color_12 = shift_hex(c.teal, bright_delta)
+  vim.g.terminal_color_13 = shift_hex(c.lavender, bright_delta)
+  vim.g.terminal_color_14 = shift_hex(c.sage, bright_delta)
+  vim.g.terminal_color_15 = shift_hex(c.fg, bright_delta)
 
   -- lualine が読込済みなら新バリアントの配色へ自動同期する
   if package.loaded['lualine'] then
