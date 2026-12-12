@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize the Palette table in README.md from lua/shijima/palette.lua."""
+"""Synchronize Palette tables in README.md and README.ja.md from lua/shijima/palette.lua."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ ROLES = [
     ('coral', '`coral` *(Keyword)*'),
     ('error', '`error` *(Error)*'),
     ('sage', '`sage` *(Field)*'),
-    ('sand', '`sand` *(Number)*'),
+    ('sand', '`sand` *(Call / Number)*'),
     ('lavender', '`lavender` *(Builtin)*'),
 ]
 
@@ -52,17 +52,7 @@ def build_palette_table(palettes: dict[str, dict[str, str]]) -> str:
     return '\n'.join(lines)
 
 
-def main() -> int:
-    root = pathlib.Path(__file__).resolve().parent.parent
-    palette_path = root / 'lua' / 'shijima' / 'palette.lua'
-    readme_path = root / 'README.md'
-
-    if not readme_path.exists():
-        print('README.md not found, skipping.', file=sys.stderr)
-        return 0
-
-    palettes = parse_palettes(palette_path)
-    table = build_palette_table(palettes)
+def sync_file(readme_path: pathlib.Path, palettes: dict[str, dict[str, str]], table: str) -> int:
     text = readme_path.read_text(encoding='utf-8')
 
     if START_MARKER in text and END_MARKER in text:
@@ -80,10 +70,10 @@ def main() -> int:
             flags=re.S,
         )
         if count == 0:
-            print('Palette section not found in README.md.', file=sys.stderr)
+            print(f'Palette section not found in {readme_path.name}.', file=sys.stderr)
             return 1
 
-    # Also keep Variants & Preview background hex codes in sync
+    # Keep Variants & Preview background hex codes in sync
     for v in ('deep', 'moss', 'mist', 'day'):
         bg = palettes[v]['bg']
         updated = re.sub(
@@ -99,10 +89,24 @@ def main() -> int:
 
     if updated != text:
         readme_path.write_text(updated, encoding='utf-8')
-        print('Updated README.md palette table.')
+        print(f'Updated {readme_path.name} palette table.')
     else:
-        print('README.md palette table already up to date.')
+        print(f'{readme_path.name} palette table already up to date.')
     return 0
+
+
+def main() -> int:
+    root = pathlib.Path(__file__).resolve().parent.parent
+    palette_path = root / 'lua' / 'shijima' / 'palette.lua'
+    palettes = parse_palettes(palette_path)
+    table = build_palette_table(palettes)
+
+    rc = 0
+    for name in ('README.md', 'README.ja.md'):
+        target = root / name
+        if target.exists():
+            rc |= sync_file(target, palettes, table)
+    return rc
 
 
 if __name__ == '__main__':
