@@ -13,7 +13,7 @@
 | **`deep`** | `#151513` | 墨（Sumi）。深夜・暗室でのハレーションを抑えた極低刺激ダーク |
 | **`moss`** *(default)* | `#1B231D` | 苔（Moss）。中波長中心で最も眼精疲労の少ない標準ダーク |
 | **`mist`** | `#2D2D2A` | 鈍色霧（Mist）。明るい部屋や日中のダーク作業向けソフトダーク |
-| **`day`** | `#F7F2E7` | 生成り和紙（Washi）。墨文字×等輝度アクセントの眩しさゼロライト |
+| **`day`** | `#DDD5C4` | 古紙和紙（Dusk Paper）。発光量を抑えた低ハレーション・ライト |
 
 ### Preview
 
@@ -21,7 +21,7 @@
 | :---: | :---: |
 | ![shijima-deep preview](assets/shijima_deep.png) | ![shijima-moss preview](assets/shijima_moss.png) |
 
-| **mist** — 鈍色霧 (`#2D2D2A`) | **day** — 生成り和紙 (`#F7F2E7`) |
+| **mist** — 鈍色霧 (`#2D2D2A`) | **day** — 古紙和紙 (`#DDD5C4`) |
 | :---: | :---: |
 | ![shijima-mist preview](assets/shijima_mist.png) | ![shijima-day preview](assets/shijima_day.png) |
 
@@ -138,18 +138,18 @@ require('lualine').setup({
 <!-- PALETTE:START -->
 | Role | `deep` | `moss` | `mist` | `day` |
 | :--- | :---: | :---: | :---: | :---: |
-| `bg` | `#151513` | `#1B231D` | `#2D2D2A` | `#F7F2E7` |
-| `bg_hl` | `#20201D` | `#262F29` | `#383935` | `#EAE3D2` |
-| `fg` | `#C7C4BA` | `#D2CFC4` | `#DAD7CF` | `#2F2B25` |
-| `comment` | `#7F7F77` | `#808B82` | `#94948C` | `#797265` |
-| `moss` *(String)* | `#8DB28D` | `#92B892` | `#9FC59F` | `#3C7740` |
-| `teal` *(Type)* | `#7DB2AF` | `#83B8B5` | `#91C4C2` | `#167678` |
-| `amber` *(Function)* | `#C1A071` | `#C9A674` | `#D5B383` | `#8C5C0F` |
-| `coral` *(Keyword)* | `#D09688` | `#D99B8C` | `#E4A89A` | `#A34737` |
-| `error` *(Error)* | `#E57B72` | `#EC7F76` | `#F48980` | `#B32325` |
-| `sage` *(Field)* | `#AAB7A7` | `#AFBEAB` | `#BBC9B8` | `#4D694D` |
-| `sand` *(Number)* | `#C19F81` | `#C9A486` | `#D5B193` | `#90582A` |
-| `lavender` *(Builtin)* | `#A5A2C2` | `#ABA8C9` | `#B8B5D5` | `#6D5A9D` |
+| `bg` | `#151513` | `#1B231D` | `#2D2D2A` | `#DDD5C4` |
+| `bg_hl` | `#20201D` | `#262F29` | `#383935` | `#D1C7B4` |
+| `fg` | `#C7C4BA` | `#D2CFC4` | `#DAD7CF` | `#35312B` |
+| `comment` | `#7F7F77` | `#808B82` | `#94948C` | `#656055` |
+| `moss` *(String)* | `#8DB28D` | `#92B892` | `#9FC59F` | `#2C6030` |
+| `teal` *(Type)* | `#7DB2AF` | `#83B8B5` | `#91C4C2` | `#005F60` |
+| `amber` *(Function)* | `#C1A071` | `#C9A674` | `#D5B383` | `#724800` |
+| `coral` *(Keyword)* | `#D09688` | `#D99B8C` | `#E4A89A` | `#863624` |
+| `error` *(Error)* | `#E57B72` | `#EC7F76` | `#F48980` | `#86111B` |
+| `sage` *(Field)* | `#AAB7A7` | `#AFBEAB` | `#BBC9B8` | `#3C513C` |
+| `sand` *(Number)* | `#C19F81` | `#C9A486` | `#D5B193` | `#77441A` |
+| `lavender` *(Builtin)* | `#A5A2C2` | `#ABA8C9` | `#B8B5D5` | `#544782` |
 <!-- PALETTE:END -->
 
 ## License

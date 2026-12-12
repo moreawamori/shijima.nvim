@@ -26,7 +26,7 @@ Shijima provides four distinct variants:
     `deep`      Sumi ink charcoal for low-halation late-night coding (`#151513`)
     `moss`      Default deep forest moss green (`#1B231D`)
     `mist`      Neutral mist grey for daytime dark sessions (`#2D2D2A`)
-    `day`       Warm unbleached washi paper light theme (`#F7F2E7`)
+    `day`       Low-glare dusk washi paper light theme (`#DDD5C4`)
 
 When calling `:colorscheme shijima` without specifying a variant, Shijima
 automatically selects `day` if `'background'` is set to `"light"`.
