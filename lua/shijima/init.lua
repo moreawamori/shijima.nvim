@@ -8,6 +8,8 @@ M.config = {
   italic_comments = false,
   transparent = false,
   dim_inactive = false,
+  on_colors = nil,     -- function(colors)
+  on_highlights = nil, -- function(hl, colors)
 }
 
 M.current_style = 'moss'
@@ -28,7 +30,12 @@ end
 
 function M.get_palette(style)
   local name = style or M.current_style or M.config.style or 'moss'
-  return palette_mod.palettes[name] or palette_mod.palettes.moss
+  local base = palette_mod.palettes[name] or palette_mod.palettes.moss
+  local c = vim.deepcopy(base)
+  if type(M.config.on_colors) == 'function' then
+    M.config.on_colors(c)
+  end
+  return c
 end
 
 function M.load(style)
@@ -37,7 +44,7 @@ function M.load(style)
     target = 'moss'
   end
   M.current_style = target
-  local c = palette_mod.palettes[target]
+  local c = M.get_palette(target)
 
   if vim.g.colors_name then
     vim.cmd('hi clear')
@@ -62,6 +69,7 @@ function M.load(style)
   hl('NormalFloat',    { fg = c.fg, bg = c.bg_dim })
   hl('FloatBorder',    { fg = c.border, bg = c.bg_dim })
   hl('FloatTitle',     { fg = c.amber, bg = c.bg_dim, bold = true })
+  hl('FloatFooter',    { fg = c.fg_dim, bg = c.bg_dim })
   hl('CursorLine',     { bg = c.bg_hl })
   hl('CursorColumn',   { bg = c.bg_hl })
   hl('ColorColumn',    { bg = c.bg_hl })
@@ -77,8 +85,11 @@ function M.load(style)
   hl('CurSearch',      { fg = c.bg, bg = c.amber, bold = true })
   hl('Substitute',     { fg = c.bg, bg = c.moss })
   hl('MatchParen',     { fg = c.amber, bg = c.bg_sel, bold = true })
+  hl('QuickFixLine',   { bg = c.bg_sel, bold = true })
   hl('StatusLine',     { fg = c.fg, bg = c.bg_hl })
   hl('StatusLineNC',   { fg = c.fg_dim, bg = c.bg_dim })
+  hl('WinBar',         { fg = c.fg, bg = bg, bold = true })
+  hl('WinBarNC',       { fg = c.fg_dim, bg = bg_nc })
   hl('TabLine',        { fg = c.fg_dim, bg = c.bg_dim })
   hl('TabLineFill',    { bg = c.bg_dim })
   hl('TabLineSel',     { fg = c.bg, bg = c.moss, bold = true })
@@ -99,6 +110,14 @@ function M.load(style)
   hl('MoreMsg',        { fg = c.moss })
   hl('WarningMsg',     { fg = c.amber, bold = true })
   hl('ErrorMsg',       { fg = c.error, bold = true })
+  hl('SpellBad',       { undercurl = true, sp = c.error })
+  hl('SpellCap',       { undercurl = true, sp = c.amber })
+  hl('SpellRare',      { undercurl = true, sp = c.lavender })
+  hl('SpellLocal',     { undercurl = true, sp = c.teal })
+  -- Neovim 0.10+ 標準 Diff ハイライト
+  hl('Added',          { fg = c.moss })
+  hl('Changed',        { fg = c.amber })
+  hl('Removed',        { fg = c.coral })
 
   -- =========================================================================
   -- 静寂 (Shijima) 構文カラー設計:
@@ -242,6 +261,47 @@ function M.load(style)
   hl('DiffviewFilePanelTitle',   { fg = c.amber, bold = true })
   hl('DiffviewFilePanelCounter', { fg = c.moss })
 
+  -- blink.cmp / nvim-cmp / Copilot
+  hl('BlinkCmpMenu',              { fg = c.fg, bg = c.bg_dim })
+  hl('BlinkCmpMenuBorder',        { fg = c.border, bg = c.bg_dim })
+  hl('BlinkCmpMenuSelection',     { fg = c.bg, bg = c.moss, bold = true })
+  hl('BlinkCmpLabelMatch',        { fg = c.amber, bold = true })
+  hl('BlinkCmpLabelDetail',       { fg = c.fg_dim })
+  hl('BlinkCmpLabelDescription',  { fg = c.comment })
+  hl('BlinkCmpGhostText',         { fg = c.comment, italic = true })
+  hl('BlinkCmpKindFunction',      { fg = c.amber })
+  hl('BlinkCmpKindMethod',        { fg = c.amber })
+  hl('BlinkCmpKindKeyword',       { fg = c.coral })
+  hl('BlinkCmpKindStruct',        { fg = c.teal })
+  hl('BlinkCmpKindInterface',     { fg = c.teal })
+  hl('BlinkCmpKindClass',         { fg = c.teal })
+  hl('BlinkCmpKindField',         { fg = c.sage })
+  hl('BlinkCmpKindProperty',      { fg = c.sage })
+  hl('BlinkCmpKindVariable',      { fg = c.fg })
+  hl('BlinkCmpKindConstant',      { fg = c.lavender })
+  hl('BlinkCmpKindSnippet',       { fg = c.moss })
+  hl('CmpItemAbbrMatch',          { fg = c.amber, bold = true })
+  hl('CmpItemAbbrMatchFuzzy',     { fg = c.amber, bold = true })
+  hl('CmpItemKindFunction',       { fg = c.amber })
+  hl('CmpItemKindMethod',         { fg = c.amber })
+  hl('CmpItemKindKeyword',        { fg = c.coral })
+  hl('CmpItemKindStruct',         { fg = c.teal })
+  hl('CmpItemKindVariable',       { fg = c.fg })
+  hl('CmpItemKindField',          { fg = c.sage })
+  hl('CopilotSuggestion',         { fg = c.comment, italic = true })
+
+  -- Telescope / fzf-lua
+  hl('TelescopeNormal',           { fg = c.fg, bg = c.bg_dim })
+  hl('TelescopeBorder',           { fg = c.border, bg = c.bg_dim })
+  hl('TelescopeTitle',            { fg = c.bg, bg = c.moss, bold = true })
+  hl('TelescopePromptTitle',      { fg = c.bg, bg = c.amber, bold = true })
+  hl('TelescopeSelection',        { bg = c.bg_sel, bold = true })
+  hl('TelescopeMatching',         { fg = c.amber, bold = true })
+  hl('FzfLuaNormal',              { fg = c.fg, bg = c.bg_dim })
+  hl('FzfLuaBorder',              { fg = c.border, bg = c.bg_dim })
+  hl('FzfLuaTitle',               { fg = c.bg, bg = c.moss, bold = true })
+  hl('FzfLuaFzfMatch',            { fg = c.amber, bold = true })
+
   -- which-key.nvim
   hl('WhichKey',          { fg = c.amber, bold = true })
   hl('WhichKeyGroup',     { fg = c.moss })
@@ -295,26 +355,23 @@ function M.load(style)
   vim.g.terminal_color_14 = shift_hex(c.sage, bright_delta)
   vim.g.terminal_color_15 = shift_hex(c.fg, bright_delta)
 
-  -- lualine が読込済みなら新バリアントの配色へ自動同期する
-  if package.loaded['lualine'] then
-    package.loaded['lualine.themes.shijima'] = nil
-    pcall(function()
-      require('lualine').setup({ options = { theme = 'shijima' } })
-    end)
+  -- ユーザー固有のハイライト上書きフック
+  if type(M.config.on_highlights) == 'function' then
+    M.config.on_highlights(hl, c)
   end
-end
 
--- :Shijima [deep|moss|mist|day] で手軽に切り替えられるコマンドを登録する
-if vim.fn.exists(':Shijima') == 0 then
-  vim.api.nvim_create_user_command('Shijima', function(opts)
-    M.load(opts.args ~= '' and opts.args or nil)
-  end, {
-    nargs = '?',
-    complete = function()
-      return { 'deep', 'moss', 'mist', 'day' }
-    end,
-    desc = 'Shijima カラースキームのバリアントを切り替える',
-  })
+  -- lualine が読込済みかつ shijima/auto を利用中なら設定を保持したまま配色を同期する
+  if package.loaded['lualine'] then
+    local ok, lualine = pcall(require, 'lualine')
+    if ok and type(lualine.get_config) == 'function' then
+      local cfg = lualine.get_config()
+      local theme = cfg and cfg.options and cfg.options.theme
+      if theme == 'shijima' or theme == 'auto' then
+        package.loaded['lualine.themes.shijima'] = nil
+        pcall(lualine.setup, cfg)
+      end
+    end
+  end
 end
 
 return M
